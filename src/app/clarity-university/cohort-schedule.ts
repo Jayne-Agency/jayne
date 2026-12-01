@@ -4,7 +4,7 @@ const cohorts = [
   {
     month: 2,
     name: "February",
-    status: "CLOSED",
+    status: "OPEN",
     primer: { date: "Tuesday, February 2, 2027", time: "11:30 AM – 2:00 PM CT" },
     guidance: { date: "Monday–Thursday, February 8–11, 2027", time: "Scheduled individually" },
     webinar: { date: "Thursday, February 18, 2027", time: "12:00 PM – 1:00 PM CT" },
@@ -13,7 +13,7 @@ const cohorts = [
   {
     month: 4,
     name: "April",
-    status: "CLOSED",
+    status: "OPEN",
     primer: { date: "Thursday, April 8, 2027", time: "11:00 AM – 1:30 PM CT" },
     guidance: { date: "Monday–Thursday, April 12–15, 2027", time: "Scheduled individually" },
     webinar: { date: "Tuesday, April 20, 2027", time: "11:30 AM – 12:30 PM CT" },
