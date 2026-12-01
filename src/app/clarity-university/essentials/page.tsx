@@ -2,166 +2,12 @@
 
 import Link from "next/link";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-
-const cohorts = [
-  {
-    month: "January",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, January 5, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, January 19, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, January 26, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "February",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, February 2, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, February 16, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, February 23, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "March",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Thursday, March 5, 2026", time: "12:00pm – 2:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Wednesday, March 18, 2026", time: "12:30pm – 1:30pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Thursday, March 26, 2026", time: "12:30pm – 2:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, March 31, 2026 | 12:30pm – 2:00pm CT",
-  },
-  {
-    month: "April",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, April 6, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, April 20, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, April 27, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "May",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Wednesday, May 6, 2026", time: "12:00pm – 2:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Wednesday, May 20, 2026", time: "12:30pm – 1:30pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Thursday, May 28, 2026", time: "12:30pm – 2:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, June 2, 2026 | 12:30pm – 2:00pm CT",
-  },
-  {
-    month: "June",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Tuesday, June 9, 2026", time: "11:30am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Tuesday, June 23, 2026", time: "1:30pm – 2:30pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Tuesday, June 30, 2026", time: "11:30am – 1:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, July 7, 2026 | 11:30am – 1:00pm CT",
-  },
-  {
-    month: "July",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, July 6, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, July 20, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, July 27, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "August",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Tuesday, August 4, 2026", time: "11:30am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Thursday, August 20, 2026", time: "2:00pm – 3:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Thursday, August 27, 2026", time: "12:30pm – 2:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, September 1, 2026 | 11:30am – 1:00pm CT",
-  },
-  {
-    month: "September",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, September 7, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, September 21, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, September 28, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "October",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Tuesday, October 6, 2026", time: "11:30am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Tuesday, October 20, 2026", time: "11:30am – 12:30pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Thursday, October 29, 2026", time: "12:30pm – 2:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, November 3, 2026 | 11:30am – 1:00pm CT",
-  },
-  {
-    month: "November",
-    status: "CLOSED",
-    stripeUrl: "",
-    weeks: [
-      { week: 1, date: "Monday, November 2, 2026", time: "11:00am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "N/A", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Monday, November 16, 2026", time: "11:00am – 12:00pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "N/A", time: "", title: "N/A" },
-    ],
-    aiAddon: "Monday, November 23, 2026 | 11:00am – 12:00pm CT",
-  },
-  {
-    month: "December",
-    status: "OPEN",
-    stripeUrl: "https://buy.stripe.com/14A14mcAhgl01uvaCx9Ve11",
-    weeks: [
-      { week: 1, date: "Tuesday, December 1, 2026", time: "11:30am – 1:30pm CT", title: "Brand Platform Primer" },
-      { week: 2, date: "Homework week", time: "", title: "Independent Workbook Completion" },
-      { week: 3, date: "Tuesday, December 15, 2026", time: "11:30am – 12:30pm CT", title: "Live Q&A Webinar" },
-      { week: 4, date: "Tuesday, December 22, 2026", time: "11:30am – 1:30pm CT", title: "Test Your Messaging Workshop" },
-    ],
-    aiAddon: "Tuesday, December 29, 2026 | 11:30am – 1:00pm CT",
-  },
-];
-
-const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+import { getActiveCohorts } from "../cohort-schedule";
 
 export default function EssentialsRegistration() {
   useScrollReveal();
 
-  const now = new Date();
-  const activeCohorts = cohorts.filter((cohort) => {
-    const monthIndex = monthNames.indexOf(cohort.month);
-    const yearMatch = cohort.weeks[0].date.match(/\d{4}/);
-    const year = yearMatch ? parseInt(yearMatch[0]) : now.getFullYear();
-    return year > now.getFullYear() || (year === now.getFullYear() && monthIndex >= now.getMonth());
-  });
+  const activeCohorts = getActiveCohorts("essentials");
 
   return (
     <main className="font-[family-name:var(--font-playfair)]">
@@ -217,24 +63,12 @@ export default function EssentialsRegistration() {
                         <p className="text-[#1a1a1a] font-medium font-[family-name:var(--font-open-sans)]">
                           {week.title}
                         </p>
-                        {week.date !== "N/A" && (
-                          <p className="text-[#8a8178] text-sm font-[family-name:var(--font-open-sans)]">
-                            {week.date}{week.time && ` | ${week.time}`}
-                          </p>
-                        )}
+                        <p className="text-[#8a8178] text-sm font-[family-name:var(--font-open-sans)]">
+                          {week.date} | {week.time}
+                        </p>
                       </div>
                     </div>
                   ))}
-                </div>
-
-                {/* AI Add-On */}
-                <div className="bg-[#f5f1ea] rounded-lg p-4 mb-8">
-                  <p className="text-sm font-semibold text-[#1a1a1a] font-[family-name:var(--font-open-sans)] mb-1">
-                    AI Educational Add-On
-                  </p>
-                  <p className="text-sm text-[#8a8178] font-[family-name:var(--font-open-sans)]">
-                    {cohort.aiAddon}
-                  </p>
                 </div>
 
                 {/* CTA Button */}

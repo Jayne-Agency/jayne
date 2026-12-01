@@ -93,8 +93,8 @@ export default function ClarityUniversity() {
                   <span>Interactive Guided Brand Platform Workbook Access/Download</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-[#ccc] mt-1">✗</span>
-                  <span className="text-[#ccc]"><strong>Week 2:</strong> Workbook Homework + One-on-One Support</span>
+                  <span className="text-green-500 mt-1">✓</span>
+                  <span><strong className="text-[#1a1a1a]">Week 2:</strong> Workbook Homework + One-on-One Support</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-green-500 mt-1">✓</span>
